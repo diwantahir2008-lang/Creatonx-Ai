@@ -1,0 +1,6 @@
+{
+  "name": "CREATORX AI",
+  "description": "All-in-one AI Creator Studio for YouTube and Instagram creators with Video Director, Thumbnail Studio, Script Writer, Voiceover Studio, Caption Studio, Social Media Studio, Content Planner, and Project Management in English, Hindi, and Gujarati.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

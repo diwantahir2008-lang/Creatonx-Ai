@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #05070d;
+  --bg-sidebar: #090e1a;
+  --bg-surface: #0e1526;
+  --bg-surface-hover: #141d33;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(139, 92, 246, 0.36);
+  --accent-purple: #8b5cf6;
+  --accent-blue: #3b82f6;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle glassmorphism panel tuned for deep navy dark UI */
+.glass-panel {
+  background: rgba(14, 21, 38, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+}
+
+.glass-panel-hover {
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(20, 29, 51, 0.88);
+  border-color: rgba(139, 92, 246, 0.34);
+}
+
+.studio-gradient-btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  transition: opacity 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-gradient-btn:hover:not(:disabled) {
+  opacity: 0.94;
+}
+
+.studio-gradient-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.studio-gradient-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ambient-backdrop {
+  background-image:
+    radial-gradient(64rem 34rem at 12% -6%, rgba(124, 58, 237, 0.14), transparent 62%),
+    radial-gradient(52rem 28rem at 92% 4%, rgba(37, 99, 235, 0.12), transparent 60%);
+}
+
+/* Custom subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-in {
+  animation: viewFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-in,
+  .glass-panel-hover,
+  .studio-gradient-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
